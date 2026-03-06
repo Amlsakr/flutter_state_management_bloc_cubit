@@ -43,20 +43,29 @@ class MyHomePage extends StatelessWidget {
           backgroundColor: Theme.of(context).colorScheme.inversePrimary,
           title: Text(title),
         ),
-        body: Center(
-          child: Column(
-            mainAxisAlignment: .center,
-            children: [
-              const Text('You have pushed the button this many times:'),
-              BlocBuilder<CounterCubit, int>(
-                builder: (context, state) {
-                  return Text(
-                    state.toString(),
-                    style: Theme.of(context).textTheme.headlineMedium,
-                  );
-                },
-              ),
-            ],
+        body: BlocListener<CounterCubit, int>(
+          listener: (context, state) {
+            if (state == 5) {
+              ScaffoldMessenger.of(context).showSnackBar(
+                const SnackBar(content: Text("You have reached 5")),
+              );
+            }
+          },
+          child: Center(
+            child: Column(
+              mainAxisAlignment: .center,
+              children: [
+                const Text('You have pushed the button this many times:'),
+                BlocBuilder<CounterCubit, int>(
+                  builder: (context, state) {
+                    return Text(
+                      state.toString(),
+                      style: Theme.of(context).textTheme.headlineMedium,
+                    );
+                  },
+                ),
+              ],
+            ),
           ),
         ),
         floatingActionButton: BlocBuilder<CounterCubit, int>(
